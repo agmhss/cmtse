@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TNCMTSE Model Exam Hub — AGMHSS Patteeswaram</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --bg: #ffffff;
@@ -20,7 +21,7 @@
       color: var(--fg);
       line-height: 1.45;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; }
+    .wrap { max-width: 1140px; margin: 0 auto; }
     .box { border: 1.5px solid var(--border); background: var(--bg); padding: 16px; }
     .hdr {
       display: flex;
@@ -28,7 +29,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .hdr h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
     .hdr p { margin: 4px 0 0; font-size: 0.9rem; font-weight: 600; }
@@ -54,7 +55,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     @media (max-width: 768px) {
       body { padding: 10px; }
@@ -87,7 +88,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .hof-head h2 { margin: 0; font-size: 1.1rem; font-weight: 700; }
     .hof-status { margin: 2px 0 0; font-size: 0.8rem; }
@@ -97,6 +98,34 @@
     th { border-bottom: 2px solid var(--border); font-weight: 700; }
     .center { text-align: center; }
     .bold { font-weight: 700; }
+
+    .inspector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .inspector-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .inp-num {
+      width: 78px;
+      padding: 5px 8px;
+      border: 1.5px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .canvas-stage {
+      border: 1.5px solid var(--border);
+      background: var(--muted);
+      max-height: 520px;
+      overflow: auto;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    canvas { background: #ffffff; border: 1px solid var(--border); max-width: 100%; height: auto; }
 
     @media print {
       .no-print { display: none !important; }
@@ -133,19 +162,13 @@
           </div>
           <h2 id="p1Title">Paper 1 — Mathematics</h2>
           <p id="p1Desc">
-            Fisher-Yates shuffled question &amp; option bank (71-question pool), localStorage break-resume, and PDF.js auto-page viewer.
+            Fisher-Yates shuffled question &amp; option bank (71-question pool), localStorage break-resume, and auto-page PDF jump.
           </p>
           <div id="p1ResumeTag" class="resume-tag" style="display:none;"></div>
         </div>
         <div class="actions no-print">
           <a href="./paper1.html" class="btn btn-primary" id="p1StartBtn">Open Paper 1</a>
-          <a
-            href="https://drive.google.com/file/d/1xZ5YhiP_hEdYCw7YE3DHlFKkAxppMdIB/view?usp=sharing"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-sm"
-            id="p1PdfBtn"
-          >View QP1 PDF</a>
+          <button type="button" class="btn btn-sm" id="btnInspectP1">Inspect QP1 PDF</button>
         </div>
       </article>
 
@@ -168,6 +191,31 @@
       </article>
     </section>
 
+    <!-- Robust Auto-Jump PDF.js Inspector (verifies JSON -> Page mapping & deep links) -->
+    <section class="box" style="margin-bottom:18px;">
+      <div class="inspector-bar">
+        <div>
+          <h2 style="margin:0;font-size:1.05rem;font-weight:700;" id="inspTitle">PDF Auto-Jump Verifier (Question → Page)</h2>
+          <p class="hof-status" id="inspStatus">Waiting to load ./paper1.pdf and ./cmtse_p1_model_answers.json...</p>
+        </div>
+        <div class="inspector-controls no-print">
+          <label for="inpQId" class="meta">Q#</label>
+          <input id="inpQId" type="number" min="1" max="71" value="1" class="inp-num" />
+          <button type="button" id="btnJumpQ" class="btn btn-primary btn-sm">Jump Q</button>
+          <label for="inpPage" class="meta">Page</label>
+          <input id="inpPage" type="number" min="1" value="1" class="inp-num" />
+          <button type="button" id="btnJumpPage" class="btn btn-sm">Go Page</button>
+          <button type="button" id="btnZoomOut" class="btn btn-sm">−</button>
+          <button type="button" id="btnZoomIn" class="btn btn-sm">+</button>
+          <a id="deepLinkPaper1" href="./paper1.html?q=1&page=1" class="btn btn-sm">Open at Q#1</a>
+        </div>
+      </div>
+      <div class="canvas-stage" id="pdfStage">
+        <canvas id="hubPdfCanvas"></canvas>
+      </div>
+    </section>
+
+    <!-- Hall of Fame / Scores -->
     <section class="box">
       <div class="hof-head">
         <div>
@@ -208,6 +256,8 @@
     const HUB_CONFIG = {
       exam: 'TNCMTSE',
       webAppUrl: 'https://script.google.com/macros/s/AKfycbwt1yOi40gsifzvdmj6tcg161r-RLjSNkNOgbah9yIteePjVKEQ0y_sZWgBsfBYTDwG/exec',
+      p1PdfUrl: './paper1.pdf',
+      p1JsonUrl: './cmtse_p1_model_answers.json',
       p1StorageKey: 'cmtse_p1_attempt_v1',
       p2StorageKey: 'cmtse_p2_attempt_v1'
     };
@@ -217,9 +267,8 @@
         hdrSubtitle: 'TNCMTSE Model Exam Hub — Paper 1 & Paper 2 (Tamil & English Medium)',
         p1Badge: 'Paper 1 · Ready',
         p1Title: 'Paper 1 — Mathematics',
-        p1Desc: 'Fisher-Yates shuffled question & option bank (71-question pool), localStorage break-resume, and PDF.js auto-page viewer.',
+        p1Desc: 'Fisher-Yates shuffled question & option bank (71-question pool), localStorage break-resume, and auto-page PDF jump.',
         p1StartBtn: 'Open Paper 1',
-        p1PdfBtn: 'View QP1 PDF',
         p2Badge: 'Paper 2 · Separate Session',
         p2Title: 'Paper 2 — Science & Social Science',
         p2Desc: 'Independent 120-minute session with isolated cmtse_p2_* storage keys and score logging in CMTSE_Scores.',
@@ -234,9 +283,8 @@
         hdrSubtitle: 'TNCMTSE மாதிரி தேர்வு மையம் — தாள் 1 & தாள் 2 (தமிழ் மற்றும் ஆங்கில வழி)',
         p1Badge: 'தாள் 1 · தயார்',
         p1Title: 'தாள் 1 — கணிதம்',
-        p1Desc: '71 வினாக்கள் தொகுப்பிலிருந்து 60 சீரற்ற வினாக்கள், localStorage தொடர்ச்சி வசதி மற்றும் PDF.js பக்க பார்வையாளர்.',
+        p1Desc: '71 வினாக்கள் தொகுப்பிலிருந்து 60 சீரற்ற வினாக்கள், localStorage தொடர்ச்சி வசதி மற்றும் தானியங்கு PDF பக்க தாவுதல்.',
         p1StartBtn: 'தாள் 1 திற',
-        p1PdfBtn: 'QP1 PDF காண்க',
         p2Badge: 'தாள் 2 · தனி அமர்வு',
         p2Title: 'தாள் 2 — அறிவியல் & சமூக அறிவியல்',
         p2Desc: 'தனித்த 120 நிமிட தேர்வு அமர்வு மற்றும் CMTSE_Scores-ல் மதிப்பெண் பதிவு.',
@@ -252,6 +300,15 @@
     let lang = 'EN';
     let currentPaper = 'ALL';
     let cachedRows = [];
+    let p1Questions = [];
+
+    // Serialized PDF.js state (prevents race conditions & overlapping render() calls)
+    let pdfDoc = null;
+    let pdfScale = 1.15;
+    let currentPage = 1;
+    let pendingPage = 1;
+    let renderSeq = 0;
+    let activeRenderTask = null;
 
     function formatDateDDMMYYYY(val) {
       if (!val) return '-';
@@ -278,7 +335,6 @@
       document.getElementById('p1Title').textContent = t.p1Title;
       document.getElementById('p1Desc').textContent = t.p1Desc;
       document.getElementById('p1StartBtn').textContent = t.p1StartBtn;
-      document.getElementById('p1PdfBtn').textContent = t.p1PdfBtn;
       document.getElementById('p2Badge').textContent = t.p2Badge;
       document.getElementById('p2Title').textContent = t.p2Title;
       document.getElementById('p2Desc').textContent = t.p2Desc;
@@ -310,6 +366,88 @@
     function checkResumeTags() {
       updateResumeTag(HUB_CONFIG.p1StorageKey, 'p1ResumeTag');
       updateResumeTag(HUB_CONFIG.p2StorageKey, 'p2ResumeTag');
+    }
+
+    async function initPdfInspector() {
+      const status = document.getElementById('inspStatus');
+      try {
+        const qRes = await fetch(HUB_CONFIG.p1JsonUrl);
+        if (qRes.ok) {
+          const qData = await qRes.json();
+          p1Questions = Array.isArray(qData.questions) ? qData.questions : [];
+        }
+      } catch (_) {}
+
+      if (!window.pdfjsLib) {
+        status.textContent = 'PDF.js failed to load from CDN.';
+        return;
+      }
+
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+      try {
+        pdfDoc = await pdfjsLib.getDocument(HUB_CONFIG.p1PdfUrl).promise;
+        document.getElementById('inpPage').max = String(pdfDoc.numPages);
+        await jumpToPage(pendingPage, null);
+      } catch (err) {
+        status.textContent = `Could not load ${HUB_CONFIG.p1PdfUrl} (confirm file exists in /cmtse/ on GitHub Pages).`;
+      }
+    }
+
+    async function jumpToPage(pageNum, questionObj) {
+      const target = Math.max(1, Number(pageNum) || 1);
+      pendingPage = target;
+      document.getElementById('inpPage').value = String(target);
+
+      const qId = questionObj ? questionObj.id : Number(document.getElementById('inpQId').value) || 1;
+      const link = document.getElementById('deepLinkPaper1');
+      link.href = `./paper1.html?q=${encodeURIComponent(qId)}&page=${encodeURIComponent(target)}`;
+      link.textContent = `Open at Q#${qId} (P.${target})`;
+
+      const stage = document.getElementById('pdfStage');
+      stage.scrollTop = 0;
+      stage.scrollLeft = 0;
+
+      if (!pdfDoc) return;
+      const clamped = Math.min(target, pdfDoc.numPages);
+      currentPage = clamped;
+
+      const seq = ++renderSeq;
+      if (activeRenderTask) {
+        try { activeRenderTask.cancel(); } catch (_) {}
+      }
+
+      try {
+        const page = await pdfDoc.getPage(clamped);
+        if (seq !== renderSeq) return;
+        const viewport = page.getViewport({ scale: pdfScale });
+        const canvas = document.getElementById('hubPdfCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.height = Math.round(viewport.height);
+        canvas.width = Math.round(viewport.width);
+
+        activeRenderTask = page.render({ canvasContext: ctx, viewport });
+        await activeRenderTask.promise;
+        if (seq !== renderSeq) return;
+
+        const qLabel = questionObj
+          ? `Q#${questionObj.id} (${questionObj.section}, orig #${questionObj.origNo}) → `
+          : '';
+        document.getElementById('inspStatus').textContent =
+          `${qLabel}Page ${clamped} / ${pdfDoc.numPages} (${Math.round(pdfScale * 100)}%)`;
+      } catch (err) {
+        if (err && err.name === 'RenderingCancelledException') return;
+        document.getElementById('inspStatus').textContent = `Render error on page ${clamped}.`;
+      }
+    }
+
+    function jumpToQuestion(qId) {
+      const num = Number(qId) || 1;
+      document.getElementById('inpQId').value = String(num);
+      const found = p1Questions.find((q) => Number(q.id) === num || Number(q.origNo) === num);
+      const page = found ? Number(found.page) || 1 : 1;
+      jumpToPage(page, found || { id: num, page });
     }
 
     async function loadScores(paper = 'ALL') {
@@ -384,9 +522,33 @@
       btn.onclick = () => loadScores(btn.dataset.paper);
     });
     document.getElementById('btnCsv').onclick = exportCsv;
+    document.getElementById('btnJumpQ').onclick = () => jumpToQuestion(document.getElementById('inpQId').value);
+    document.getElementById('btnJumpPage').onclick = () => jumpToPage(document.getElementById('inpPage').value, null);
+    document.getElementById('btnInspectP1').onclick = () => {
+      document.getElementById('pdfStage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      jumpToQuestion(document.getElementById('inpQId').value);
+    };
+    document.getElementById('btnZoomIn').onclick = () => {
+      pdfScale = Math.min(2.4, Number((pdfScale + 0.2).toFixed(2)));
+      jumpToPage(currentPage, null);
+    };
+    document.getElementById('btnZoomOut').onclick = () => {
+      pdfScale = Math.max(0.7, Number((pdfScale - 0.2).toFixed(2)));
+      jumpToPage(currentPage, null);
+    };
+
+    // Deep-link support: ./index.html?q=14&page=7
+    const params = new URLSearchParams(location.search);
+    const initPage = Number(params.get('page'));
+    const initQ = Number(params.get('q'));
+    if (initQ > 0) document.getElementById('inpQId').value = String(initQ);
+    if (initPage > 0) pendingPage = initPage;
 
     applyHubLang();
     loadScores('ALL');
+    initPdfInspector().then(() => {
+      if (initQ > 0 && !initPage) jumpToQuestion(initQ);
+    });
   </script>
 </body>
 </html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TNCMTSE Model Exam — Paper 1 (Mathematics)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #fff; color: #000; }
+    .mono-border { border: 1.5px solid #000; }
+    .btn-mono { border: 1.5px solid #000; background: #000; color: #fff; }
+    .btn-mono:hover { background: #222; }
+    .btn-outline { border: 1.5px solid #000; background: #fff; color: #000; }
+    .btn-outline:hover { background: #f3f3f3; }
+    .q-btn.answered { background: #000; color: #fff; }
+    .q-btn.current { outline: 2.5px solid #000; outline-offset: 2px; }
+  </style>
+</head>
+<body class="min-h-screen p-3 md:p-6">
+
+  <!-- Header -->
+  <header class="mono-border p-4 mb-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+    <div>
+      <h1 class="text-lg md:text-xl font-bold" id="hdrSchool">ANNA GOVT MODEL HR SEC SCHOOL, PATTEESWARAM</h1>
+      <p class="text-sm font-semibold" id="hdrTitle">TNCMTSE Model Exam — Paper 1 (Mathematics) | 60 Qs · 120 Mins</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="langToggle" class="btn-outline px-3 py-1.5 text-sm font-semibold">தமிழ் / EN</button>
+      <div id="timerBox" class="hidden mono-border px-3 py-1.5 text-base font-bold tabular-nums">120:00</div>
+    </div>
+  </header>
+
+  <!-- Step 1: Student Entry -->
+  <section id="loginView" class="mono-border p-5 max-w-2xl mx-auto">
+    <h2 class="text-lg font-bold mb-3" id="loginHeading">Student Details / மாணவர் விவரம்</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+      <div>
+        <label class="block text-xs font-bold mb-1" id="lblExamNo">Exam / Roll No *</label>
+        <input id="inpExamNo" type="text" class="w-full mono-border p-2 text-sm" placeholder="e.g. 101" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1" id="lblName">Student Name *</label>
+        <input id="inpName" type="text" class="w-full mono-border p-2 text-sm" placeholder="Full name" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1" id="lblClass">Class *</label>
+        <input id="inpClass" type="text" class="w-full mono-border p-2 text-sm" value="10" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1" id="lblSection">Section</label>
+        <input id="inpSection" type="text" class="w-full mono-border p-2 text-sm" placeholder="A / B" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1" id="lblSchool">School Name</label>
+        <input id="inpSchool" type="text" class="w-full mono-border p-2 text-sm" value="AGMHSS, Patteeswaram" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold mb-1" id="lblMedium">Medium *</label>
+        <select id="inpMedium" class="w-full mono-border p-2 text-sm">
+          <option value="TA">Tamil Medium (தமிழ் வழி)</option>
+          <option value="EN">English Medium</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="resumeBanner" class="hidden mono-border p-3 mb-4 bg-gray-100 text-sm">
+      <p class="font-bold mb-2" id="resumeText">An unfinished attempt was found on this device.</p>
+      <div class="flex gap-2">
+        <button id="btnResume" class="btn-mono px-4 py-1.5 text-sm font-semibold">Resume Test</button>
+        <button id="btnReset" class="btn-outline px-4 py-1.5 text-sm font-semibold">Start Fresh</button>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-2">
+      <span id="loadStatus" class="text-xs font-medium">Loading question bank...</span>
+      <button id="btnStart" class="btn-mono px-5 py-2 text-sm font-bold" disabled>Start Paper 1</button>
+    </div>
+  </section>
+
+  <!-- Step 2: Test Workspace -->
+  <main id="examView" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <!-- Left: PDF Question Paper Viewer -->
+    <div class="lg:col-span-7 mono-border flex flex-col min-h-[540px]">
+      <div class="border-b-2 border-black px-3 py-2 flex items-center justify-between text-xs font-bold">
+        <span id="pdfBanner">Source Paper: tncntse mock test qp1.pdf</span>
+        <span id="pdfRefHint">Check Page: 1</span>
+      </div>
+      <iframe
+        id="pdfFrame"
+        src="https://drive.google.com/file/d/1xZ5YhiP_hEdYCw7YE3DHlFKkAxppMdIB/preview"
+        class="w-full flex-1 min-h-[500px]"
+        allow="autoplay">
+      </iframe>
+    </div>
+
+    <!-- Right: Answer Sheet Panel -->
+    <div class="lg:col-span-5 flex flex-col gap-4">
+      <div class="mono-border p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm font-bold" id="qCounter">Question 1 / 60</span>
+          <span class="text-xs font-semibold px-2 py-0.5 border border-black" id="qSection">Section</span>
+        </div>
+        <p class="text-sm mb-3 font-medium" id="qPrompt">
+          Refer to the PDF on the left and select the correct option.
+        </p>
+
+        <div id="optionsContainer" class="grid grid-cols-2 gap-2 mb-4"></div>
+
+        <div class="flex items-center justify-between gap-2">
+          <button id="btnPrev" class="btn-outline px-4 py-1.5 text-sm font-semibold">Prev</button>
+          <button id="btnClear" class="btn-outline px-3 py-1.5 text-xs font-semibold">Clear</button>
+          <button id="btnNext" class="btn-mono px-4 py-1.5 text-sm font-semibold">Next</button>
+        </div>
+      </div>
+
+      <!-- Palette -->
+      <div class="mono-border p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold" id="paletteLabel">Question Palette</span>
+          <span class="text-xs font-bold" id="answeredCount">Answered: 0 / 60</span>
+        </div>
+        <div id="paletteGrid" class="grid grid-cols-10 gap-1 mb-4"></div>
+        <button id="btnSubmit" class="btn-mono w-full py-2 text-sm font-bold">Submit Paper 1</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Step 3: Result View -->
+  <section id="resultView" class="hidden mono-border p-6 max-w-xl mx-auto text-center">
+    <h2 class="text-xl font-bold mb-2" id="resHeading">Paper 1 Submitted</h2>
+    <p class="text-sm mb-4" id="resStudent"></p>
+    <div class="mono-border p-4 mb-4">
+      <div class="text-3xl font-bold" id="resScore">0 / 60</div>
+      <div class="text-xs mt-1" id="resMeta"></div>
+    </div>
+    <p class="text-xs mb-4" id="resSyncStatus">Saving score to TNCMTSE register...</p>
+    <button onclick="location.reload()" class="btn-outline px-4 py-2 text-sm font-bold">New Attempt</button>
+  </section>
+
+  <script>
+    const CONFIG = {
+      exam: 'TNCMTSE',
+      paper: 'P1',
+      totalToPick: 60,
+      durationSec: 120 * 60,
+      storageKey: 'cmtse_p1_attempt_v1',
+      webAppUrl: 'https://script.google.com/macros/s/AKfycbwt1yOi40gsifzvdmj6tcg161r-RLjSNkNOgbah9yIteePjVKEQ0y_sZWgBsfBYTDwG/exec',
+      driveJsonUrl: 'https://drive.google.com/uc?export=download&id=1kcQxWv9ot50CoqeCVHpUuzmJas6MmKN9',
+      localJsonFallback: './cmtse_p1_model_answers.json'
+    };
+
+    const I18N = {
+      EN: {
+        hdrTitle: 'TNCMTSE Model Exam — Paper 1 (Mathematics) | 60 Qs · 120 Mins',
+        loginHeading: 'Student Details',
+        btnStart: 'Start Paper 1',
+        qPrompt: (origNo, page) => `Refer to Original Q#${origNo} on PDF Page ${page} (left panel) and mark your answer.`,
+        prev: 'Prev', next: 'Next', clear: 'Clear', submit: 'Submit Paper 1',
+        answered: (a, t) => `Answered: ${a} / ${t}`,
+        confirmSubmit: (u) => u > 0 ? `${u} unanswered question(s). Submit Paper 1 now?` : 'Submit Paper 1 now?',
+        resHeading: 'Paper 1 Submitted'
+      },
+      TA: {
+        hdrTitle: 'TNCMTSE மாதிரி தேர்வு — தாள் 1 (கணிதம்) | 60 வினாக்கள் · 120 நிமிடங்கள்',
+        loginHeading: 'மாணவர் விவரங்கள்',
+        btnStart: 'தாள் 1 தொடங்கு',
+        qPrompt: (origNo, page) => `இடதுபுற PDF பக்கம் ${page}-ல் உள்ள அசல் வினா #${origNo}-க்கு சரியான விடையைத் தேர்வு செய்க.`,
+        prev: 'முந்தையது', next: 'அடுத்தது', clear: 'நீக்கு', submit: 'சமர்ப்பி',
+        answered: (a, t) => `விடையளித்தவை: ${a} / ${t}`,
+        confirmSubmit: (u) => u > 0 ? `${u} வினாக்களுக்கு விடையளிக்கவில்லை. சமர்ப்பிக்கலாமா?` : 'தாள் 1-ஐ சமர்ப்பிக்கலாமா?',
+        resHeading: 'தாள் 1 சமர்ப்பிக்கப்பட்டது'
+      }
+    };
+
+    let lang = 'EN';
+    let bankQuestions = [];
+    let state = null;
+    let timerHandle = null;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function applyLang() {
+      const t = I18N[lang];
+      document.getElementById('hdrTitle').textContent = t.hdrTitle;
+      document.getElementById('loginHeading').textContent = t.loginHeading;
+      document.getElementById('btnStart').textContent = t.btnStart;
+      document.getElementById('btnPrev').textContent = t.prev;
+      document.getElementById('btnNext').textContent = t.next;
+      document.getElementById('btnClear').textContent = t.clear;
+      document.getElementById('btnSubmit').textContent = t.submit;
+      if (state) renderQuestion();
+    }
+
+    async function loadBank() {
+      const status = document.getElementById('loadStatus');
+      for (const url of [CONFIG.localJsonFallback, CONFIG.driveJsonUrl]) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data && Array.isArray(data.questions) && data.questions.length > 0) {
+            bankQuestions = data.questions;
+            status.textContent = `Ready (${bankQuestions.length} questions loaded)`;
+            document.getElementById('btnStart').disabled = false;
+            checkSavedAttempt();
+            return;
+          }
+        } catch (_) {}
+      }
+      status.textContent = 'Could not load JSON (CORS/network). Place cmtse_p1_model_answers.json next to paper1.html.';
+    }
+
+    function checkSavedAttempt() {
+      const raw = localStorage.getItem(CONFIG.storageKey);
+      if (!raw) return;
+      try {
+        const saved = JSON.parse(raw);
+        if (saved && saved.items && !saved.submitted) {
+          document.getElementById('resumeBanner').classList.remove('hidden');
+        }
+      } catch (_) {}
+    }
+
+    function saveState() {
+      if (state) localStorage.setItem(CONFIG.storageKey, JSON.stringify(state));
+    }
+
+    function startFreshAttempt() {
+      const examNo = document.getElementById('inpExamNo').value.trim();
+      const name = document.getElementById('inpName').value.trim();
+      if (!examNo || !name) {
+        alert('Please enter Exam/Roll No and Student Name.');
+        return;
+      }
+      const picked = shuffle(bankQuestions).slice(0, CONFIG.totalToPick).map(q => ({
+        id: q.id,
+        section: q.section,
+        origNo: q.origNo,
+        page: q.page,
+        correct: q.answer,
+        opts: shuffle(['A', 'B', 'C', 'D'])
+      }));
+
+      state = {
+        student: {
+          examNo,
+          name,
+          className: document.getElementById('inpClass').value.trim(),
+          section: document.getElementById('inpSection').value.trim(),
+          school: document.getElementById('inpSchool').value.trim(),
+          medium: document.getElementById('inpMedium').value
+        },
+        items: picked,
+        answers: {},
+        currentIdx: 0,
+        remainingSec: CONFIG.durationSec,
+        startedAt: Date.now(),
+        submitted: false
+      };
+      lang = state.student.medium === 'TA' ? 'TA' : 'EN';
+      saveState();
+      enterExamView();
+    }
+
+    function enterExamView() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('examView').classList.remove('hidden');
+      document.getElementById('timerBox').classList.remove('hidden');
+      applyLang();
+      renderPalette();
+      renderQuestion();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(timerHandle);
+      const box = document.getElementById('timerBox');
+      const tick = () => {
+        const m = String(Math.floor(state.remainingSec / 60)).padStart(2, '0');
+        const s = String(state.remainingSec % 60).padStart(2, '0');
+        box.textContent = `${m}:${s}`;
+        if (state.remainingSec <= 0) {
+          clearInterval(timerHandle);
+          submitExam(true);
+          return;
+        }
+        state.remainingSec--;
+        saveState();
+      };
+      tick();
+      timerHandle = setInterval(tick, 1000);
+    }
+
+    function renderQuestion() {
+      const q = state.items[state.currentIdx];
+      const t = I18N[lang];
+      document.getElementById('qCounter').textContent = `Question ${state.currentIdx + 1} / ${state.items.length}`;
+      document.getElementById('qSection').textContent = q.section;
+      document.getElementById('pdfRefHint').textContent = `Check PDF Page: ${q.page} (Q#${q.origNo})`;
+      document.getElementById('qPrompt').textContent = t.qPrompt(q.origNo, q.page);
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      const chosen = state.answers[q.id] || '';
+      q.opts.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = (chosen === opt ? 'btn-mono' : 'btn-outline') + ' py-3 text-base font-bold';
+        btn.textContent = `Option ${opt}`;
+        btn.onclick = () => {
+          state.answers[q.id] = opt;
+          saveState();
+          renderQuestion();
+          renderPalette();
+        };
+        container.appendChild(btn);
+      });
+
+      const answered = Object.keys(state.answers).length;
+      document.getElementById('answeredCount').textContent = t.answered(answered, state.items.length);
+      document.getElementById('btnPrev').disabled = state.currentIdx === 0;
+      document.getElementById('btnNext').disabled = state.currentIdx === state.items.length - 1;
+      renderPalette();
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = '';
+      state.items.forEach((item, idx) => {
+        const b = document.createElement('button');
+        b.textContent = idx + 1;
+        b.className = 'q-btn mono-border py-1 text-xs font-bold' +
+          (state.answers[item.id] ? ' answered' : '') +
+          (idx === state.currentIdx ? ' current' : '');
+        b.onclick = () => {
+          state.currentIdx = idx;
+          saveState();
+          renderQuestion();
+        };
+        grid.appendChild(b);
+      });
+    }
+
+    async function submitExam(auto = false) {
+      const unanswered = state.items.length - Object.keys(state.answers).length;
+      if (!auto && !confirm(I18N[lang].confirmSubmit(unanswered))) return;
+
+      clearInterval(timerHandle);
+      state.submitted = true;
+      localStorage.removeItem(CONFIG.storageKey);
+
+      let score = 0;
+      state.items.forEach(item => {
+        if (state.answers[item.id] === item.correct) score++;
+      });
+      const timeTakenSec = CONFIG.durationSec - Math.max(0, state.remainingSec);
+
+      document.getElementById('examView').classList.add('hidden');
+      document.getElementById('resultView').classList.remove('hidden');
+      document.getElementById('resHeading').textContent = I18N[lang].resHeading;
+      document.getElementById('resStudent').textContent = `${state.student.name} (${state.student.examNo}) · ${state.student.medium}`;
+      document.getElementById('resScore').textContent = `${score} / ${state.items.length}`;
+      document.getElementById('resMeta').textContent = `Time taken: ${Math.floor(timeTakenSec / 60)}m ${timeTakenSec % 60}s`;
+
+      try {
+        const res = await fetch(CONFIG.webAppUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            exam: CONFIG.exam,
+            paper: CONFIG.paper,
+            examNo: state.student.examNo,
+            name: state.student.name,
+            className: state.student.className,
+            section: state.student.section,
+            school: state.student.school,
+            medium: state.student.medium,
+            score,
+            total: state.items.length,
+            timeTakenSec,
+            answers: state.answers
+          })
+        });
+        const data = await res.json();
+        document.getElementById('resSyncStatus').textContent = data.ok
+          ? 'Saved to TNCMTSE Google Sheet successfully.'
+          : 'Submitted locally, but sheet returned an error.';
+      } catch (_) {
+        document.getElementById('resSyncStatus').textContent = 'Could not reach Apps Script endpoint (check Web App permissions).';
+      }
+    }
+
+    document.getElementById('langToggle').onclick = () => {
+      lang = lang === 'EN' ? 'TA' : 'EN';
+      applyLang();
+    };
+    document.getElementById('btnStart').onclick = startFreshAttempt;
+    document.getElementById('btnResume').onclick = () => {
+      state = JSON.parse(localStorage.getItem(CONFIG.storageKey));
+      lang = state.student.medium === 'TA' ? 'TA' : 'EN';
+      enterExamView();
+    };
+    document.getElementById('btnReset').onclick = () => {
+      localStorage.removeItem(CONFIG.storageKey);
+      document.getElementById('resumeBanner').classList.add('hidden');
+    };
+    document.getElementById('btnPrev').onclick = () => {
+      if (state.currentIdx > 0) { state.currentIdx--; saveState(); renderQuestion(); }
+    };
+    document.getElementById('btnNext').onclick = () => {
+      if (state.currentIdx < state.items.length - 1) { state.currentIdx++; saveState(); renderQuestion(); }
+    };
+    document.getElementById('btnClear').onclick = () => {
+      delete state.answers[state.items[state.currentIdx].id];
+      saveState();
+      renderQuestion();
+    };
+    document.getElementById('btnSubmit').onclick = () => submitExam(false);
+
+    loadBank();
+  </script>
+</body>
+</html>

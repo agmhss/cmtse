@@ -2,7 +2,7 @@
   "exam": "TNCMTSE",
   "paper": "P1",
   "subject": "Mathematics",
-  "sourcePdf": "DOC-20261224-WA0006.pdf",
+  "sourcePdf": "tncntse mock test qp1.pdf",
   "totalQuestions": 71,
   "questions": [
     { "id": 1, "section": "Algebra", "origNo": 1, "page": 1, "answer": "B", "note": "5438 => a1=5,a2=4,a3=3,a4=8; terms 9,13,17 => d=4" },

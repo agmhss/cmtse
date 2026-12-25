@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TNCMTSE Model Exam Hub — AGMHSS Patteeswaram</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #fff; color: #000; }
+    .mono-border { border: 1.5px solid #000; }
+    .btn-mono { border: 1.5px solid #000; background: #000; color: #fff; }
+    .btn-mono:hover { background: #222; }
+    .btn-outline { border: 1.5px solid #000; background: #fff; color: #000; }
+    .btn-outline:hover { background: #f3f3f3; }
+    .tab-btn.active { background: #000; color: #fff; }
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+<body class="min-h-screen p-3 md:p-6 max-w-6xl mx-auto">
+
+  <!-- Header -->
+  <header class="mono-border p-4 mb-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+    <div>
+      <h1 class="text-lg md:text-xl font-bold tracking-tight" id="hdrSchool">
+        ANNA GOVT MODEL HR SEC SCHOOL, PATTEESWARAM
+      </h1>
+      <p class="text-sm font-semibold" id="hdrSubtitle">
+        TNCMTSE Model Exam Hub — Paper 1 &amp; Paper 2 (Tamil &amp; English Medium)
+      </p>
+    </div>
+    <div class="flex items-center gap-2 no-print">
+      <button id="langToggle" class="btn-outline px-3 py-1.5 text-sm font-semibold">தமிழ் / EN</button>
+      <a
+        href="https://drive.google.com/drive/folders/1uIcFxLYTEeUoQXqCq-MAZeFkPCfy68St?usp=sharing"
+        target="_blank"
+        rel="noopener"
+        class="btn-outline px-3 py-1.5 text-sm font-semibold"
+        id="btnDriveFolder"
+      >Drive Folder</a>
+    </div>
+  </header>
+
+  <!-- Exam Cards -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+    <!-- Paper 1 -->
+    <article class="mono-border p-5 flex flex-col justify-between gap-4">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase px-2 py-0.5 border border-black" id="p1Badge">Paper 1 · Ready</span>
+          <span class="text-xs font-bold">60 Qs · 120 Mins</span>
+        </div>
+        <h2 class="text-lg font-bold mb-1" id="p1Title">Paper 1 — Mathematics</h2>
+        <p class="text-sm mb-3" id="p1Desc">
+          Fisher-Yates shuffled question &amp; option bank (71-question pool), localStorage break-resume, and PDF diagram viewer.
+        </p>
+        <div id="p1ResumeTag" class="hidden text-xs font-bold border border-black px-2 py-1 mb-2 bg-gray-100"></div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <a href="./paper1.html" class="btn-mono px-4 py-2 text-sm font-bold" id="p1StartBtn">Open Paper 1</a>
+        <a
+          href="https://drive.google.com/file/d/1xZ5YhiP_hEdYCw7YE3DHlFKkAxppMdIB/view?usp=sharing"
+          target="_blank"
+          rel="noopener"
+          class="btn-outline px-3 py-2 text-xs font-semibold"
+          id="p1PdfBtn"
+        >View QP1 PDF</a>
+      </div>
+    </article>
+
+    <!-- Paper 2 -->
+    <article class="mono-border p-5 flex flex-col justify-between gap-4">
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase px-2 py-0.5 border border-black" id="p2Badge">Paper 2 · Separate Session</span>
+          <span class="text-xs font-bold">60 Qs · 120 Mins</span>
+        </div>
+        <h2 class="text-lg font-bold mb-1" id="p2Title">Paper 2 — Science &amp; Social Science</h2>
+        <p class="text-sm mb-3" id="p2Desc">
+          Independent 120-minute session with isolated storage keys and its own score tab in CMTSE_Scores.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <a href="./paper2.html" class="btn-mono px-4 py-2 text-sm font-bold" id="p2StartBtn">Open Paper 2</a>
+        <button onclick="window.print()" class="btn-outline px-3 py-2 text-xs font-semibold" id="btnPrint">Print Hub</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- Hall of Fame / Scores -->
+  <section class="mono-border p-5">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+      <div>
+        <h2 class="text-lg font-bold" id="hofTitle">TNCMTSE Hall of Fame &amp; Scores</h2>
+        <p class="text-xs" id="hofStatus">Loading scores from CMTSE_Scores...</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <button data-paper="ALL" class="tab-btn active btn-outline px-3 py-1 text-xs font-bold">ALL</button>
+        <button data-paper="P1" class="tab-btn btn-outline px-3 py-1 text-xs font-bold">Paper 1</button>
+        <button data-paper="P2" class="tab-btn btn-outline px-3 py-1 text-xs font-bold">Paper 2</button>
+        <button id="btnCsv" class="btn-mono px-3 py-1 text-xs font-bold">Export CSV</button>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead>
+          <tr class="border-b-2 border-black">
+            <th class="py-2 pr-3 font-bold">#</th>
+            <th class="py-2 pr-3 font-bold" id="thExamNo">Exam No</th>
+            <th class="py-2 pr-3 font-bold" id="thName">Name</th>
+            <th class="py-2 pr-3 font-bold" id="thClass">Class</th>
+            <th class="py-2 pr-3 font-bold" id="thMedium">Med</th>
+            <th class="py-2 pr-3 font-bold" id="thPaper">Paper</th>
+            <th class="py-2 pr-3 font-bold" id="thScore">Score</th>
+            <th class="py-2 pr-3 font-bold" id="thDate">Date</th>
+          </tr>
+        </thead>
+        <tbody id="scoresBody">
+          <tr><td colspan="8" class="py-4 text-center text-xs">Fetching results...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <script>
+    const HUB_CONFIG = {
+      exam: 'TNCMTSE',
+      webAppUrl: 'https://script.google.com/macros/s/AKfycbwt1yOi40gsifzvdmj6tcg161r-RLjSNkNOgbah9yIteePjVKEQ0y_sZWgBsfBYTDwG/exec',
+      p1StorageKey: 'cmtse_p1_attempt_v1',
+      p2StorageKey: 'cmtse_p2_attempt_v1'
+    };
+
+    const HUB_I18N = {
+      EN: {
+        hdrSubtitle: 'TNCMTSE Model Exam Hub — Paper 1 & Paper 2 (Tamil & English Medium)',
+        p1Title: 'Paper 1 — Mathematics',
+        p1Desc: 'Fisher-Yates shuffled question & option bank (71-question pool), localStorage break-resume, and PDF diagram viewer.',
+        p1StartBtn: 'Open Paper 1',
+        p2Title: 'Paper 2 — Science & Social Science',
+        p2Desc: 'Independent 120-minute session with isolated storage keys and its own score tab in CMTSE_Scores.',
+        p2StartBtn: 'Open Paper 2',
+        hofTitle: 'TNCMTSE Hall of Fame & Scores',
+        btnCsv: 'Export CSV',
+        btnPrint: 'Print Hub',
+        resumeFound: 'Saved in-progress attempt found on this device'
+      },
+      TA: {
+        hdrSubtitle: 'TNCMTSE மாதிரி தேர்வு மையம் — தாள் 1 & தாள் 2 (தமிழ் மற்றும் ஆங்கில வழி)',
+        p1Title: 'தாள் 1 — கணிதம்',
+        p1Desc: '71 வினாக்கள் தொகுப்பிலிருந்து 60 சீரற்ற வினாக்கள், localStorage தொடர்ச்சி வசதி மற்றும் PDF வரைபட பார்வையாளர்.',
+        p1StartBtn: 'தாள் 1 திற',
+        p2Title: 'தாள் 2 — அறிவியல் & சமூக அறிவியல்',
+        p2Desc: 'தனித்த 120 நிமிட தேர்வு அமர்வு மற்றும் தனி மதிப்பெண் பதிவு.',
+        p2StartBtn: 'தாள் 2 திற',
+        hofTitle: 'TNCMTSE சாதனையாளர் பட்டியல் & மதிப்பெண்கள்',
+        btnCsv: 'CSV பதிவிறக்கு',
+        btnPrint: 'அச்சிடு',
+        resumeFound: 'இந்த சாதனத்தில் முடிக்கப்படாத முயற்சி சேமிக்கப்பட்டுள்ளது'
+      }
+    };
+
+    let lang = 'EN';
+    let currentPaper = 'ALL';
+    let cachedRows = [];
+
+    function formatDateDDMMYYYY(val) {
+      if (!val) return '-';
+      const d = new Date(val);
+      if (Number.isNaN(d.getTime())) return String(val).slice(0, 10);
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function applyHubLang() {
+      const t = HUB_I18N[lang];
+      document.getElementById('hdrSubtitle').textContent = t.hdrSubtitle;
+      document.getElementById('p1Title').textContent = t.p1Title;
+      document.getElementById('p1Desc').textContent = t.p1Desc;
+      document.getElementById('p1StartBtn').textContent = t.p1StartBtn;
+      document.getElementById('p2Title').textContent = t.p2Title;
+      document.getElementById('p2Desc').textContent = t.p2Desc;
+      document.getElementById('p2StartBtn').textContent = t.p2StartBtn;
+      document.getElementById('hofTitle').textContent = t.hofTitle;
+      document.getElementById('btnCsv').textContent = t.btnCsv;
+      document.getElementById('btnPrint').textContent = t.btnPrint;
+      checkResumeTags();
+    }
+
+    function checkResumeTags() {
+      const tag = document.getElementById('p1ResumeTag');
+      try {
+        const raw = localStorage.getItem(HUB_CONFIG.p1StorageKey);
+        const saved = raw ? JSON.parse(raw) : null;
+        if (saved && saved.items && !saved.submitted) {
+          tag.textContent = `${HUB_I18N[lang].resumeFound} (${saved.student?.name || ''})`;
+          tag.classList.remove('hidden');
+        } else {
+          tag.classList.add('hidden');
+        }
+      } catch (_) {
+        tag.classList.add('hidden');
+      }
+    }
+
+    async function loadScores(paper = 'ALL') {
+      currentPaper = paper;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.paper === paper);
+      });
+      const status = document.getElementById('hofStatus');
+      const tbody = document.getElementById('scoresBody');
+      status.textContent = 'Syncing with TNCMTSE Apps Script...';
+
+      try {
+        const url = `${HUB_CONFIG.webAppUrl}?exam=${encodeURIComponent(HUB_CONFIG.exam)}&paper=${encodeURIComponent(paper)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Endpoint rejected request');
+
+        cachedRows = (data.rows || []).sort((a, b) => {
+          const sDiff = Number(b.Score || 0) - Number(a.Score || 0);
+          if (sDiff !== 0) return sDiff;
+          return Number(a.TimeTakenSec || 0) - Number(b.TimeTakenSec || 0);
+        });
+
+        status.textContent = `${cachedRows.length} submission(s) loaded (${paper})`;
+        if (!cachedRows.length) {
+          tbody.innerHTML = '<tr><td colspan="8" class="py-4 text-center text-xs">No submissions yet.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = cachedRows.map((r, i) => `
+          <tr class="border-b border-black/30">
+            <td class="py-2 pr-3 font-bold">${i + 1}</td>
+            <td class="py-2 pr-3">${r.ExamNo || '-'}</td>
+            <td class="py-2 pr-3 font-medium">${r.Name || '-'}</td>
+            <td class="py-2 pr-3">${r.Class || ''}${r.Section ? '-' + r.Section : ''}</td>
+            <td class="py-2 pr-3">${r.Medium || '-'}</td>
+            <td class="py-2 pr-3">${r.Paper || '-'}</td>
+            <td class="py-2 pr-3 font-bold">${r.Score ?? 0} / ${r.Total ?? 60}</td>
+            <td class="py-2 pr-3">${formatDateDDMMYYYY(r.Timestamp)}</td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        status.textContent = 'Could not load live scores (check Apps Script GET access).';
+        tbody.innerHTML = '<tr><td colspan="8" class="py-4 text-center text-xs">Leaderboard unavailable right now.</td></tr>';
+      }
+    }
+
+    function exportCsv() {
+      if (!cachedRows.length) return;
+      const headers = ['Rank', 'ExamNo', 'Name', 'Class', 'Section', 'School', 'Medium', 'Paper', 'Score', 'Total', 'TimeTakenSec', 'Date'];
+      const lines = [headers.join(',')];
+      cachedRows.forEach((r, i) => {
+        const vals = [
+          i + 1, r.ExamNo, r.Name, r.Class, r.Section, r.School,
+          r.Medium, r.Paper, r.Score, r.Total, r.TimeTakenSec, formatDateDDMMYYYY(r.Timestamp)
+        ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`);
+        lines.push(vals.join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `tncmtse_${currentPaper.toLowerCase()}_scores.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    document.getElementById('langToggle').onclick = () => {
+      lang = lang === 'EN' ? 'TA' : 'EN';
+      applyHubLang();
+    };
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => loadScores(btn.dataset.paper);
+    });
+    document.getElementById('btnCsv').onclick = exportCsv;
+
+    applyHubLang();
+    loadScores('ALL');
+  </script>
+</body>
+</html>

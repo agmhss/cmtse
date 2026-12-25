@@ -4,123 +4,205 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TNCMTSE Model Exam Hub — AGMHSS Patteeswaram</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #fff; color: #000; }
-    .mono-border { border: 1.5px solid #000; }
-    .btn-mono { border: 1.5px solid #000; background: #000; color: #fff; }
-    .btn-mono:hover { background: #222; }
-    .btn-outline { border: 1.5px solid #000; background: #fff; color: #000; }
-    .btn-outline:hover { background: #f3f3f3; }
-    .tab-btn.active { background: #000; color: #fff; }
-    @media print { .no-print { display: none !important; } }
+    :root {
+      --bg: #ffffff;
+      --fg: #000000;
+      --muted: #f3f3f3;
+      --border: #000000;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .box { border: 1.5px solid var(--border); background: var(--bg); padding: 16px; }
+    .hdr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .hdr h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+    .hdr p { margin: 4px 0 0; font-size: 0.9rem; font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+    }
+    .btn:hover { background: var(--muted); }
+    .btn-primary { background: var(--fg); color: var(--bg); }
+    .btn-primary:hover { background: #222222; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+    .tab-btn.active { background: var(--fg); color: var(--bg); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 768px) {
+      body { padding: 10px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .badge {
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .meta { font-size: 0.78rem; font-weight: 700; }
+    .card h2 { margin: 0 0 6px; font-size: 1.1rem; font-weight: 700; }
+    .card p { margin: 0; font-size: 0.9rem; }
+    .resume-tag {
+      margin-top: 10px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      background: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hof-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .hof-head h2 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+    .hof-status { margin: 2px 0 0; font-size: 0.8rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; text-align: left; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid rgba(0, 0, 0, 0.25); white-space: nowrap; }
+    th { border-bottom: 2px solid var(--border); font-weight: 700; }
+    .center { text-align: center; }
+    .bold { font-weight: 700; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { padding: 0; }
+      .box { border-width: 1px; }
+    }
   </style>
 </head>
-<body class="min-h-screen p-3 md:p-6 max-w-6xl mx-auto">
-
-  <!-- Header -->
-  <header class="mono-border p-4 mb-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-    <div>
-      <h1 class="text-lg md:text-xl font-bold tracking-tight" id="hdrSchool">
-        ANNA GOVT MODEL HR SEC SCHOOL, PATTEESWARAM
-      </h1>
-      <p class="text-sm font-semibold" id="hdrSubtitle">
-        TNCMTSE Model Exam Hub — Paper 1 &amp; Paper 2 (Tamil &amp; English Medium)
-      </p>
-    </div>
-    <div class="flex items-center gap-2 no-print">
-      <button id="langToggle" class="btn-outline px-3 py-1.5 text-sm font-semibold">தமிழ் / EN</button>
-      <a
-        href="https://drive.google.com/drive/folders/1uIcFxLYTEeUoQXqCq-MAZeFkPCfy68St?usp=sharing"
-        target="_blank"
-        rel="noopener"
-        class="btn-outline px-3 py-1.5 text-sm font-semibold"
-        id="btnDriveFolder"
-      >Drive Folder</a>
-    </div>
-  </header>
-
-  <!-- Exam Cards -->
-  <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-    <!-- Paper 1 -->
-    <article class="mono-border p-5 flex flex-col justify-between gap-4">
+<body>
+  <div class="wrap">
+    <header class="box hdr">
       <div>
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold uppercase px-2 py-0.5 border border-black" id="p1Badge">Paper 1 · Ready</span>
-          <span class="text-xs font-bold">60 Qs · 120 Mins</span>
-        </div>
-        <h2 class="text-lg font-bold mb-1" id="p1Title">Paper 1 — Mathematics</h2>
-        <p class="text-sm mb-3" id="p1Desc">
-          Fisher-Yates shuffled question &amp; option bank (71-question pool), localStorage break-resume, and PDF diagram viewer.
-        </p>
-        <div id="p1ResumeTag" class="hidden text-xs font-bold border border-black px-2 py-1 mb-2 bg-gray-100"></div>
+        <h1 id="hdrSchool">ANNA GOVT MODEL HR SEC SCHOOL, PATTEESWARAM</h1>
+        <p id="hdrSubtitle">TNCMTSE Model Exam Hub — Paper 1 &amp; Paper 2 (Tamil &amp; English Medium)</p>
       </div>
-      <div class="flex flex-wrap items-center gap-2 no-print">
-        <a href="./paper1.html" class="btn-mono px-4 py-2 text-sm font-bold" id="p1StartBtn">Open Paper 1</a>
+      <div class="actions no-print">
+        <button type="button" id="langToggle" class="btn">தமிழ் / EN</button>
         <a
-          href="https://drive.google.com/file/d/1xZ5YhiP_hEdYCw7YE3DHlFKkAxppMdIB/view?usp=sharing"
+          href="https://drive.google.com/drive/folders/1uIcFxLYTEeUoQXqCq-MAZeFkPCfy68St?usp=sharing"
           target="_blank"
           rel="noopener"
-          class="btn-outline px-3 py-2 text-xs font-semibold"
-          id="p1PdfBtn"
-        >View QP1 PDF</a>
+          class="btn"
+          id="btnDriveFolder"
+        >Drive Folder</a>
       </div>
-    </article>
+    </header>
 
-    <!-- Paper 2 -->
-    <article class="mono-border p-5 flex flex-col justify-between gap-4">
-      <div>
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold uppercase px-2 py-0.5 border border-black" id="p2Badge">Paper 2 · Separate Session</span>
-          <span class="text-xs font-bold">60 Qs · 120 Mins</span>
+    <section class="grid-2">
+      <article class="box card">
+        <div>
+          <div class="card-top">
+            <span class="badge" id="p1Badge">Paper 1 · Ready</span>
+            <span class="meta">60 Qs · 120 Mins</span>
+          </div>
+          <h2 id="p1Title">Paper 1 — Mathematics</h2>
+          <p id="p1Desc">
+            Fisher-Yates shuffled question &amp; option bank (71-question pool), localStorage break-resume, and PDF.js auto-page viewer.
+          </p>
+          <div id="p1ResumeTag" class="resume-tag" style="display:none;"></div>
         </div>
-        <h2 class="text-lg font-bold mb-1" id="p2Title">Paper 2 — Science &amp; Social Science</h2>
-        <p class="text-sm mb-3" id="p2Desc">
-          Independent 120-minute session with isolated storage keys and its own score tab in CMTSE_Scores.
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2 no-print">
-        <a href="./paper2.html" class="btn-mono px-4 py-2 text-sm font-bold" id="p2StartBtn">Open Paper 2</a>
-        <button onclick="window.print()" class="btn-outline px-3 py-2 text-xs font-semibold" id="btnPrint">Print Hub</button>
-      </div>
-    </article>
-  </section>
+        <div class="actions no-print">
+          <a href="./paper1.html" class="btn btn-primary" id="p1StartBtn">Open Paper 1</a>
+          <a
+            href="https://drive.google.com/file/d/1xZ5YhiP_hEdYCw7YE3DHlFKkAxppMdIB/view?usp=sharing"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-sm"
+            id="p1PdfBtn"
+          >View QP1 PDF</a>
+        </div>
+      </article>
 
-  <!-- Hall of Fame / Scores -->
-  <section class="mono-border p-5">
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
-      <div>
-        <h2 class="text-lg font-bold" id="hofTitle">TNCMTSE Hall of Fame &amp; Scores</h2>
-        <p class="text-xs" id="hofStatus">Loading scores from CMTSE_Scores...</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2 no-print">
-        <button data-paper="ALL" class="tab-btn active btn-outline px-3 py-1 text-xs font-bold">ALL</button>
-        <button data-paper="P1" class="tab-btn btn-outline px-3 py-1 text-xs font-bold">Paper 1</button>
-        <button data-paper="P2" class="tab-btn btn-outline px-3 py-1 text-xs font-bold">Paper 2</button>
-        <button id="btnCsv" class="btn-mono px-3 py-1 text-xs font-bold">Export CSV</button>
-      </div>
-    </div>
+      <article class="box card">
+        <div>
+          <div class="card-top">
+            <span class="badge" id="p2Badge">Paper 2 · Separate Session</span>
+            <span class="meta">60 Qs · 120 Mins</span>
+          </div>
+          <h2 id="p2Title">Paper 2 — Science &amp; Social Science</h2>
+          <p id="p2Desc">
+            Independent 120-minute session with isolated cmtse_p2_* storage keys and score logging in CMTSE_Scores.
+          </p>
+          <div id="p2ResumeTag" class="resume-tag" style="display:none;"></div>
+        </div>
+        <div class="actions no-print">
+          <a href="./paper2.html" class="btn btn-primary" id="p2StartBtn">Open Paper 2</a>
+          <button type="button" onclick="window.print()" class="btn btn-sm" id="btnPrint">Print Hub</button>
+        </div>
+      </article>
+    </section>
 
-    <div class="overflow-x-auto">
-      <table class="w-full text-left border-collapse text-sm">
-        <thead>
-          <tr class="border-b-2 border-black">
-            <th class="py-2 pr-3 font-bold">#</th>
-            <th class="py-2 pr-3 font-bold" id="thExamNo">Exam No</th>
-            <th class="py-2 pr-3 font-bold" id="thName">Name</th>
-            <th class="py-2 pr-3 font-bold" id="thClass">Class</th>
-            <th class="py-2 pr-3 font-bold" id="thMedium">Med</th>
-            <th class="py-2 pr-3 font-bold" id="thPaper">Paper</th>
-            <th class="py-2 pr-3 font-bold" id="thScore">Score</th>
-            <th class="py-2 pr-3 font-bold" id="thDate">Date</th>
-          </tr>
-        </thead>
-        <tbody id="scoresBody">
-          <tr><td colspan="8" class="py-4 text-center text-xs">Fetching results...</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+    <section class="box">
+      <div class="hof-head">
+        <div>
+          <h2 id="hofTitle">TNCMTSE Hall of Fame &amp; Scores</h2>
+          <p class="hof-status" id="hofStatus">Loading scores from CMTSE_Scores...</p>
+        </div>
+        <div class="actions no-print">
+          <button type="button" data-paper="ALL" class="tab-btn active btn btn-sm">ALL</button>
+          <button type="button" data-paper="P1" class="tab-btn btn btn-sm">Paper 1</button>
+          <button type="button" data-paper="P2" class="tab-btn btn btn-sm">Paper 2</button>
+          <button type="button" id="btnCsv" class="btn btn-primary btn-sm">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th id="thExamNo">Exam No</th>
+              <th id="thName">Name</th>
+              <th id="thClass">Class</th>
+              <th id="thMedium">Med</th>
+              <th id="thPaper">Paper</th>
+              <th id="thScore">Score</th>
+              <th id="thDate">Date</th>
+            </tr>
+          </thead>
+          <tbody id="scoresBody">
+            <tr><td colspan="8" class="center">Fetching results...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
 
   <script>
     const HUB_CONFIG = {
@@ -133,28 +215,36 @@
     const HUB_I18N = {
       EN: {
         hdrSubtitle: 'TNCMTSE Model Exam Hub — Paper 1 & Paper 2 (Tamil & English Medium)',
+        p1Badge: 'Paper 1 · Ready',
         p1Title: 'Paper 1 — Mathematics',
-        p1Desc: 'Fisher-Yates shuffled question & option bank (71-question pool), localStorage break-resume, and PDF diagram viewer.',
+        p1Desc: 'Fisher-Yates shuffled question & option bank (71-question pool), localStorage break-resume, and PDF.js auto-page viewer.',
         p1StartBtn: 'Open Paper 1',
+        p1PdfBtn: 'View QP1 PDF',
+        p2Badge: 'Paper 2 · Separate Session',
         p2Title: 'Paper 2 — Science & Social Science',
-        p2Desc: 'Independent 120-minute session with isolated storage keys and its own score tab in CMTSE_Scores.',
+        p2Desc: 'Independent 120-minute session with isolated cmtse_p2_* storage keys and score logging in CMTSE_Scores.',
         p2StartBtn: 'Open Paper 2',
         hofTitle: 'TNCMTSE Hall of Fame & Scores',
         btnCsv: 'Export CSV',
         btnPrint: 'Print Hub',
+        btnDriveFolder: 'Drive Folder',
         resumeFound: 'Saved in-progress attempt found on this device'
       },
       TA: {
         hdrSubtitle: 'TNCMTSE மாதிரி தேர்வு மையம் — தாள் 1 & தாள் 2 (தமிழ் மற்றும் ஆங்கில வழி)',
+        p1Badge: 'தாள் 1 · தயார்',
         p1Title: 'தாள் 1 — கணிதம்',
-        p1Desc: '71 வினாக்கள் தொகுப்பிலிருந்து 60 சீரற்ற வினாக்கள், localStorage தொடர்ச்சி வசதி மற்றும் PDF வரைபட பார்வையாளர்.',
+        p1Desc: '71 வினாக்கள் தொகுப்பிலிருந்து 60 சீரற்ற வினாக்கள், localStorage தொடர்ச்சி வசதி மற்றும் PDF.js பக்க பார்வையாளர்.',
         p1StartBtn: 'தாள் 1 திற',
+        p1PdfBtn: 'QP1 PDF காண்க',
+        p2Badge: 'தாள் 2 · தனி அமர்வு',
         p2Title: 'தாள் 2 — அறிவியல் & சமூக அறிவியல்',
-        p2Desc: 'தனித்த 120 நிமிட தேர்வு அமர்வு மற்றும் தனி மதிப்பெண் பதிவு.',
+        p2Desc: 'தனித்த 120 நிமிட தேர்வு அமர்வு மற்றும் CMTSE_Scores-ல் மதிப்பெண் பதிவு.',
         p2StartBtn: 'தாள் 2 திற',
         hofTitle: 'TNCMTSE சாதனையாளர் பட்டியல் & மதிப்பெண்கள்',
         btnCsv: 'CSV பதிவிறக்கு',
         btnPrint: 'அச்சிடு',
+        btnDriveFolder: 'Drive கோப்புறை',
         resumeFound: 'இந்த சாதனத்தில் முடிக்கப்படாத முயற்சி சேமிக்கப்பட்டுள்ளது'
       }
     };
@@ -173,40 +263,58 @@
       return `${dd}/${mm}/${yyyy}`;
     }
 
+    function escapeHtml(v) {
+      return String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function applyHubLang() {
       const t = HUB_I18N[lang];
       document.getElementById('hdrSubtitle').textContent = t.hdrSubtitle;
+      document.getElementById('p1Badge').textContent = t.p1Badge;
       document.getElementById('p1Title').textContent = t.p1Title;
       document.getElementById('p1Desc').textContent = t.p1Desc;
       document.getElementById('p1StartBtn').textContent = t.p1StartBtn;
+      document.getElementById('p1PdfBtn').textContent = t.p1PdfBtn;
+      document.getElementById('p2Badge').textContent = t.p2Badge;
       document.getElementById('p2Title').textContent = t.p2Title;
       document.getElementById('p2Desc').textContent = t.p2Desc;
       document.getElementById('p2StartBtn').textContent = t.p2StartBtn;
       document.getElementById('hofTitle').textContent = t.hofTitle;
       document.getElementById('btnCsv').textContent = t.btnCsv;
       document.getElementById('btnPrint').textContent = t.btnPrint;
+      document.getElementById('btnDriveFolder').textContent = t.btnDriveFolder;
       checkResumeTags();
     }
 
-    function checkResumeTags() {
-      const tag = document.getElementById('p1ResumeTag');
+    function updateResumeTag(storageKey, elId) {
+      const el = document.getElementById(elId);
       try {
-        const raw = localStorage.getItem(HUB_CONFIG.p1StorageKey);
+        const raw = localStorage.getItem(storageKey);
         const saved = raw ? JSON.parse(raw) : null;
-        if (saved && saved.items && !saved.submitted) {
-          tag.textContent = `${HUB_I18N[lang].resumeFound} (${saved.student?.name || ''})`;
-          tag.classList.remove('hidden');
+        if (saved && Array.isArray(saved.items) && !saved.submitted) {
+          const who = saved.student && saved.student.name ? ` (${saved.student.name})` : '';
+          el.textContent = `${HUB_I18N[lang].resumeFound}${who}`;
+          el.style.display = 'block';
         } else {
-          tag.classList.add('hidden');
+          el.style.display = 'none';
         }
       } catch (_) {
-        tag.classList.add('hidden');
+        el.style.display = 'none';
       }
+    }
+
+    function checkResumeTags() {
+      updateResumeTag(HUB_CONFIG.p1StorageKey, 'p1ResumeTag');
+      updateResumeTag(HUB_CONFIG.p2StorageKey, 'p2ResumeTag');
     }
 
     async function loadScores(paper = 'ALL') {
       currentPaper = paper;
-      document.querySelectorAll('.tab-btn').forEach(btn => {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.paper === paper);
       });
       const status = document.getElementById('hofStatus');
@@ -219,7 +327,7 @@
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'Endpoint rejected request');
 
-        cachedRows = (data.rows || []).sort((a, b) => {
+        cachedRows = (data.rows || []).slice().sort((a, b) => {
           const sDiff = Number(b.Score || 0) - Number(a.Score || 0);
           if (sDiff !== 0) return sDiff;
           return Number(a.TimeTakenSec || 0) - Number(b.TimeTakenSec || 0);
@@ -227,25 +335,25 @@
 
         status.textContent = `${cachedRows.length} submission(s) loaded (${paper})`;
         if (!cachedRows.length) {
-          tbody.innerHTML = '<tr><td colspan="8" class="py-4 text-center text-xs">No submissions yet.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="8" class="center">No submissions yet.</td></tr>';
           return;
         }
 
         tbody.innerHTML = cachedRows.map((r, i) => `
-          <tr class="border-b border-black/30">
-            <td class="py-2 pr-3 font-bold">${i + 1}</td>
-            <td class="py-2 pr-3">${r.ExamNo || '-'}</td>
-            <td class="py-2 pr-3 font-medium">${r.Name || '-'}</td>
-            <td class="py-2 pr-3">${r.Class || ''}${r.Section ? '-' + r.Section : ''}</td>
-            <td class="py-2 pr-3">${r.Medium || '-'}</td>
-            <td class="py-2 pr-3">${r.Paper || '-'}</td>
-            <td class="py-2 pr-3 font-bold">${r.Score ?? 0} / ${r.Total ?? 60}</td>
-            <td class="py-2 pr-3">${formatDateDDMMYYYY(r.Timestamp)}</td>
+          <tr>
+            <td class="bold">${i + 1}</td>
+            <td>${escapeHtml(r.ExamNo || '-')}</td>
+            <td class="bold">${escapeHtml(r.Name || '-')}</td>
+            <td>${escapeHtml(r.Class || '')}${r.Section ? '-' + escapeHtml(r.Section) : ''}</td>
+            <td>${escapeHtml(r.Medium || '-')}</td>
+            <td>${escapeHtml(r.Paper || '-')}</td>
+            <td class="bold">${escapeHtml(r.Score ?? 0)} / ${escapeHtml(r.Total ?? 60)}</td>
+            <td>${formatDateDDMMYYYY(r.Timestamp)}</td>
           </tr>
         `).join('');
-      } catch (err) {
+      } catch (_) {
         status.textContent = 'Could not load live scores (check Apps Script GET access).';
-        tbody.innerHTML = '<tr><td colspan="8" class="py-4 text-center text-xs">Leaderboard unavailable right now.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="center">Leaderboard unavailable right now.</td></tr>';
       }
     }
 
@@ -257,7 +365,7 @@
         const vals = [
           i + 1, r.ExamNo, r.Name, r.Class, r.Section, r.School,
           r.Medium, r.Paper, r.Score, r.Total, r.TimeTakenSec, formatDateDDMMYYYY(r.Timestamp)
-        ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`);
+        ].map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`);
         lines.push(vals.join(','));
       });
       const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
@@ -272,7 +380,7 @@
       lang = lang === 'EN' ? 'TA' : 'EN';
       applyHubLang();
     };
-    document.querySelectorAll('.tab-btn').forEach(btn => {
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.onclick = () => loadScores(btn.dataset.paper);
     });
     document.getElementById('btnCsv').onclick = exportCsv;
